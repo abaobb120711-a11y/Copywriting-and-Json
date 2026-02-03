@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI文案生成工具 - 格式精准版</title>
+    <title>AI文案生成工具 - 旗舰增强版</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         mark {
             background-color: #fef08a;
             font-weight: 600;
             padding: 2px 4px;
-            border-radius: 2px;
+            border-radius: 4px;
             color: #854d0e;
         }
         .prose {
@@ -67,10 +67,10 @@
         <div class="flex items-center justify-between mb-8 pb-4 border-b bg-white/90 backdrop-blur-md p-5 rounded-2xl shadow-sm sticky top-4 z-40 border border-slate-100">
             <div class="flex items-center gap-4">
                 <div id="page1-indicator" onclick="goToPage(1)" class="px-5 py-2.5 rounded-xl font-bold transition-all bg-blue-600 text-white shadow-lg cursor-pointer text-sm">
-                    文案生成
+                    第一页：文案生成
                 </div>
                 <div id="page2-indicator" onclick="goToPage(2)" class="px-5 py-2.5 rounded-xl font-medium transition-all text-slate-400 hover:bg-slate-50 cursor-pointer text-sm">
-                    格式化 JSON
+                    第二页：JSON数据
                 </div>
             </div>
             <div class="flex items-center gap-3">
@@ -86,14 +86,14 @@
         <!-- 第一页：文案生成 -->
         <div id="page1" class="space-y-6 fade-in">
             <div class="flex items-center gap-5 mb-4">
-                <div class="p-4 bg-blue-600 rounded-3xl text-white shadow-xl shadow-blue-100">
+                <div class="p-4 bg-blue-600 rounded-3xl text-white shadow-xl">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                     </svg>
                 </div>
                 <div>
-                    <h1 class="text-2xl font-black tracking-tight text-slate-800">文案生成中心</h1>
-                    <p class="text-slate-500 text-xs font-bold uppercase tracking-widest">精准格式替换 · 包含图片/SVG/配置项</p>
+                    <h1 class="text-2xl font-black tracking-tight text-slate-800 italic uppercase">AI Copywriter <span class="text-blue-600">Flash</span></h1>
+                    <p class="text-slate-500 text-xs font-bold uppercase tracking-widest">高级提示词驱动 · 英文精准埋词 · 格式完美替换</p>
                 </div>
             </div>
 
@@ -103,26 +103,26 @@
                 <div class="md:col-span-2 bg-white rounded-3xl shadow-sm border border-slate-200 p-7 space-y-6">
                     <h2 class="text-lg font-black flex items-center gap-3 text-slate-800">
                         <span class="w-2.5 h-6 bg-blue-600 rounded-full"></span> 
-                        全局埋词密度 (仅英文)
+                        全局埋词密度设定 (仅作用于英文)
                     </h2>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div class="space-y-3">
                             <div class="flex justify-between items-center">
-                                <label class="text-[10px] font-black text-slate-500 uppercase">必须埋入</label>
-                                <div class="text-[10px] font-bold text-blue-600">
-                                    密度: <input type="number" id="required-density" value="50" min="0" max="100" class="w-8 border-b border-blue-200 text-center outline-none" onchange="updateKeywordConfig()">%
+                                <label class="text-[10px] font-black text-slate-500 uppercase">必须埋入 (Required)</label>
+                                <div class="bg-blue-50 px-2 py-1 rounded-lg text-[10px] font-bold text-blue-600">
+                                    密度: <input type="number" id="required-density" value="50" min="0" max="100" class="w-8 bg-transparent text-center border-none focus:ring-0 p-0" onchange="updateKeywordConfig()">%
                                 </div>
                             </div>
-                            <textarea id="required-keywords" placeholder="Keyword A&#10;Keyword B..." class="w-full px-4 py-3 border border-slate-100 bg-slate-50 rounded-2xl h-28 text-sm focus:ring-4 focus:ring-blue-50 outline-none" onchange="updateKeywordConfig()"></textarea>
+                            <textarea id="required-keywords" placeholder="每行一个词..." class="w-full px-4 py-3 border border-slate-100 bg-slate-50 rounded-2xl h-28 text-sm focus:ring-4 focus:ring-blue-50 outline-none transition-all" onchange="updateKeywordConfig()"></textarea>
                         </div>
                         <div class="space-y-3">
                             <div class="flex justify-between items-center">
-                                <label class="text-[10px] font-black text-slate-500 uppercase">建议埋入</label>
-                                <div class="text-[10px] font-bold text-slate-400">
-                                    密度: <input type="number" id="optional-density" value="30" min="0" max="100" class="w-8 border-b border-slate-200 text-center outline-none" onchange="updateKeywordConfig()">%
+                                <label class="text-[10px] font-black text-slate-500 uppercase">建议埋入 (Optional)</label>
+                                <div class="bg-slate-100 px-2 py-1 rounded-lg text-[10px] font-bold text-slate-500">
+                                    密度: <input type="number" id="optional-density" value="30" min="0" max="100" class="w-8 bg-transparent text-center border-none focus:ring-0 p-0" onchange="updateKeywordConfig()">%
                                 </div>
                             </div>
-                            <textarea id="optional-keywords" placeholder="Optional A&#10;Optional B..." class="w-full px-4 py-3 border border-slate-100 bg-slate-50 rounded-2xl h-28 text-sm focus:ring-4 focus:ring-blue-50 outline-none" onchange="updateKeywordConfig()"></textarea>
+                            <textarea id="optional-keywords" placeholder="每行一个词..." class="w-full px-4 py-3 border border-slate-100 bg-slate-50 rounded-2xl h-28 text-sm focus:ring-4 focus:ring-blue-50 outline-none transition-all" onchange="updateKeywordConfig()"></textarea>
                         </div>
                     </div>
                 </div>
@@ -145,7 +145,7 @@
 
             <div class="flex flex-col items-center py-6">
                 <button id="generate-btn" onclick="generateAll()" class="px-16 py-4 bg-blue-600 text-white rounded-2xl font-black text-lg hover:bg-blue-700 shadow-xl transition-all flex items-center gap-3">
-                    一键开始批量生成
+                    ✨ 开始批量生成全站文案
                 </button>
             </div>
 
@@ -161,24 +161,21 @@
         <!-- 第二页：JSON 导出 -->
         <div id="page2" class="space-y-6 hidden fade-in">
             <h1 class="text-3xl font-black uppercase mb-8 text-slate-800 tracking-tight">格式化导出中心</h1>
-            
             <div class="bg-white rounded-[2rem] border border-slate-200 p-8 space-y-8">
                 <div class="bg-slate-900 p-8 rounded-3xl text-white flex items-center justify-between gap-6">
                     <div>
-                        <h2 class="text-xl font-black">全站合并打包 (JSON)</h2>
-                        <p class="text-slate-400 text-xs italic tracking-widest uppercase">仅替换英文文案 · 完全保留图片、SVG、配置逻辑</p>
+                        <h2 class="text-xl font-black uppercase tracking-tight">合并打包全站文案 (JSON)</h2>
+                        <p class="text-slate-400 text-xs italic tracking-widest">保留所有组件配置、图片URL与SVG图标</p>
                     </div>
                     <button onclick="downloadAllMergedJSON()" class="px-8 py-4 bg-blue-600 rounded-2xl font-black text-sm hover:bg-blue-500 transition-all flex items-center gap-2">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
-                        下载结构化 JSON
+                        下载全站文案 JSON
                     </button>
                 </div>
-                
                 <div id="json-section-buttons" class="flex flex-wrap gap-2"></div>
-                
                 <div id="json-output-container" class="hidden space-y-4 pt-8 border-t fade-in">
                     <div class="flex items-center justify-between">
-                        <h3 class="font-black text-blue-600 text-sm uppercase" id="current-json-title">SOURCE VIEW</h3>
+                        <h3 class="font-black text-blue-600 text-sm uppercase tracking-widest" id="current-json-title">SOURCE VIEW</h3>
                         <div class="flex gap-2">
                             <button onclick="copyJSON()" class="px-5 py-2 bg-blue-600 text-white rounded-xl text-xs font-black">复制</button>
                             <button onclick="downloadJSON()" class="px-5 py-2 bg-slate-100 text-slate-600 rounded-xl text-xs font-black">单独下载</button>
@@ -194,10 +191,10 @@
     <div id="rewrite-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[60] flex items-center justify-center hidden">
         <div class="bg-white rounded-[2.5rem] shadow-2xl w-full max-w-lg p-10 transform transition-all scale-95 opacity-0 duration-300 border border-slate-100" id="modal-content">
             <h3 class="text-2xl font-black text-slate-800 uppercase mb-6 tracking-tighter">优化重写单项</h3>
-            <textarea id="rewrite-prompt" placeholder="例如：再简短点..." rows="5" class="w-full px-5 py-4 border border-slate-100 bg-slate-50 rounded-2xl focus:ring-4 focus:ring-blue-50 outline-none mb-8 text-sm"></textarea>
+            <textarea id="rewrite-prompt" placeholder="告诉 AI 您的修改要求..." rows="5" class="w-full px-5 py-4 border border-slate-100 bg-slate-50 rounded-2xl focus:ring-4 focus:ring-blue-50 outline-none mb-8 text-sm"></textarea>
             <div class="grid grid-cols-2 gap-4">
-                <button onclick="confirmRewrite()" class="py-4 bg-blue-600 text-white rounded-2xl font-black hover:bg-blue-700 transition-all">执行重写</button>
-                <button onclick="hideRewriteModal()" class="py-4 bg-slate-100 rounded-2xl font-black text-slate-500">取消</button>
+                <button onclick="confirmRewrite()" class="py-4 bg-blue-600 text-white rounded-2xl font-black hover:bg-blue-700 transition-all shadow-lg">开始重写任务</button>
+                <button onclick="hideRewriteModal()" class="py-4 bg-slate-100 rounded-2xl font-black text-slate-500">放弃修改</button>
             </div>
         </div>
     </div>
@@ -309,23 +306,73 @@
             showToast("GENERATION COMPLETE");
         }
 
+        // --- 核心：高级提示词逻辑 ---
         function buildPrompt(section, count) {
             const req = state.keywordConfig.required.keywords.join(', ');
             const opt = state.keywordConfig.optional.keywords.join(', ');
-            let base = `Act as SEO Copywriter. Generate content for "${SECTION_NAMES[section]}".\n`;
-            base += `GLOBAL SEO GOAL: Embed Mandatory [${req}] at ${state.keywordConfig.required.density}% and Optional [${opt}] at ${state.keywordConfig.optional.density}% ONLY in English version. Pick naturally, prioritize quality.\n`;
-            base += `Rules: Raw lines only. NO labels. No bold.\n\n`;
+            const reqDensity = state.keywordConfig.required.density;
+            const optDensity = state.keywordConfig.optional.density;
+
+            let base = `Act as an expert SEO Copywriter. Generate website content for "${SECTION_NAMES[section]}".\n`;
+            base += `GLOBAL SEO GOAL: Embed Mandatory [${req}] at ${reqDensity}% and Optional [${opt}] at ${optDensity}% ONLY in English version. Pick Optional keywords naturally, prioritize quality.\n`;
+            base += `STYLE/GLOBAL REQ: ${state.globalPrompt || 'Modern and professional'}.\n`;
+            base += `Rules: Raw lines only. ONE item per line. No labels. No bolding.\n\n`;
+
             const formats = {
-                hero: "Line 1: Title\nLine 2: Description\nLine 3: Button",
-                what_is: "Line 1: Tag\nLine 2: Title\nLine 3: Intro\nLine 4: Button",
-                showcase: `Line 1: Tag\nLine 2: Title\nLine 3: Desc\nFollowed by ${count} pairs of (Label, Detail)\nLast: Button`,
-                feature: `Line 1: Tag\nLine 2: Title\nLine 3: Desc\nFollowed by ${count} blocks of (Title, Detail, Button)`,
-                how_to_use: `Line 1: Tag\nLine 2: Title\nLine 3: Desc\nFollowed by ${count} pairs of (Step Name, Detail)\nLast: Button`,
-                benefit: `Line 1: Tag\nLine 2: Title\nLine 3: Desc\nFollowed by ${count} pairs of (Label, Detail)\nLast: Button`,
-                user_review: `Line 1: Tag\nFollowed by ${count} lines: Review text`,
-                faq: `${count} blocks of (Question, Answer)`,
-                cta: "Line 1: Headline\nLine 2: Sub-headline\nLine 3: Button\nLine 4: Tip",
-                metadata: "Line 1: SEO Title\nLine 2: Meta Description"
+                hero: `Instruction: SEO-friendly, core value proposition. Concise and powerful title (6-8 words), Description (~30 words) emphasizing unique selling points, and a CTA button text.
+                Line 1: Title
+                Line 2: Description
+                Line 3: Button Text`,
+
+                what_is: `Instruction: Clear and educational intro. Explains what the tool is, core features, target users, and problem solved. 
+                Line 1: Section Tag (1-2 words)
+                Line 2: Title (6-8 words)
+                Line 3: Introduction Text (30-40 words)
+                Line 4: Button Text`,
+
+                showcase: `Instruction: Example display, result-oriented. Showcase best use cases or actual outputs. 
+                Line 1: Section Tag (1-2 words)
+                Line 2: Main Title (6-8 words)
+                Line 3: Main Description (15-20 words)
+                Followed by ${count} pairs of (Sub-title (~6 words, NO numbers), Sub-description (20-25 words))
+                Last Line: Button Text`,
+
+                feature: `Instruction: Feature highlight with detailed explanations (why important, how it helps). Independent and scannable paragraphs.
+                Line 1: Section Tag (1-2 words)
+                Line 2: Main Title
+                Line 3: Main Description
+                Followed by ${count} blocks of (Feature Title (6 words), Feature Description (30-35 words), Button Text)`,
+
+                how_to_use: `Instruction: Step-by-step process. Step 1 / Step 2 structure. Friendly and direct. 
+                Line 1: Section Tag (1-2 words)
+                Line 2: Main Title (6-8 words)
+                Line 3: Main Description (15-20 words)
+                Followed by ${count} pairs of (Step Title (3-6 words), Step Description (20-25 words))
+                Last Line: Button Text`,
+
+                benefit: `Instruction: Value-oriented, emphasizing efficiency, cost savings, or experience improvement. 
+                Line 1: Section Tag (1-2 words)
+                Line 2: Main Title (6-8 words)
+                Line 3: Main Description (15-20 words)
+                Followed by ${count} pairs of (Benefit Category/Target (~6 words), Benefit Detail (30-35 words))
+                Last Line: Button Text`,
+
+                user_review: `Instruction: Authentic user reviews (Teacher/Designer/Parent etc.). Pain point + solution style. 
+                Line 1: Section Tag (1-2 words)
+                Followed by ${count} lines in format: Name (Role): "Review content"`,
+
+                faq: `Instruction: Common questions (usage, price, privacy, compatible etc.). 6-8 word question, 30-40 word answer.
+                Followed by ${count} blocks of (Question, Answer)`,
+
+                cta: `Instruction: Strong call to action. Emotional and value-driven.
+                Line 1: Value Statement (6-8 words)
+                Line 2: Guidance/Hook (15-20 words)
+                Line 3: Main Button Text (6 words)
+                Line 4: Secondary Guidance/Trust line (6-8 words)`,
+
+                metadata: `Instruction: SEO Metadata for CTR. Title (max 60 chars), Meta Description (150-160 chars).
+                Line 1: SEO Title
+                Line 2: Meta Description`
             };
             return base + formats[section];
         }
@@ -340,11 +387,11 @@
             if (!text) return "";
             let res = text;
             const words = Array.from(new Set([...state.keywordConfig.required.keywords, ...state.keywordConfig.optional.keywords])).filter(w => w.trim().length > 0).sort((a, b) => b.length - a.length);
-            words.forEach(w => { const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); const reg = new RegExp(`(${escaped})`, 'gi'); res = res.replace(reg, '<mark>$1</mark>'); });
+            words.forEach(w => { const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); const reg = new RegExp(`(${escaped})(?![^<]*>)`, 'gi'); res = res.replace(reg, '<mark>$1</mark>'); });
             return res;
         }
 
-        // --- 核心更新：格式精准映射逻辑 ---
+        // --- 核心：格式精准映射逻辑 (完全保留原始图片与图标配置) ---
         function getMappedJSON(section) {
             const data = state.generatedContent[section];
             if (!data) return null;
@@ -355,35 +402,29 @@
                     return { "modules": [{ "id": "f3730264-4f8d-4ea8-9a50-b2c93ba32350", "component": "CO1", "text": "Component CO1What is Section", "type": "CO1-type", "active": true, "style": "CO1Style", "config": { "TagShowInRightSetting": true, "TagLabelName": "标签", "TagTranslateFlag": true, "TagName": data[0].en, "TagPositionIndex": 1, "TitleShowInRightSetting": true, "TitleLabelName": "标题", "TitleTranslateFlag": true, "TitleName": data[1].en, "TitlePositionIndex": 2, "DescriptionShowInRightSetting": true, "DescriptionLabelName": "描述", "DescriptionTranslateFlag": true, "DescriptionName": data[2].en, "DescriptionPositionIndex": 3, "ContentMediaImgShowInRightSetting": true, "ContentMediaImgLabelName": "图片", "ContentMediaImgSize": "(1216px*380px)", "ContentMediaImgAlt": "", "ContentMediaImgUrl": "https://cdn.coloringbook.ai/images/subjectBirthday_9.png", "ContentMediaImgPositionIndex": 4, "ImgBoxClass": "", "BtnShowInRightSetting": true, "BtnShow": true, "BtnIsLink": true, "BtnLink": "", "BtnLinkRef": ["dofollow"], "BtnTranslateFlag": true, "BtnLabelName": "按钮", "BtnName": data[3].en, "BtnIconLeftSize": "(20px*20px)", "BtnIconLeftUseUpload": false, "BtnIconLeftImg": "", "BtnIconLeftIcon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<g id=\"create/01\">\n<path id=\"Vector\" opacity=\"0.3\" d=\"M6.733 8.98073L8.35756 4.43198C8.48923 4.06328 9.01065 4.06328 9.14231 4.43198L10.7669 8.98073C10.8089 9.0984 10.9015 9.19098 11.0191 9.23298L15.5679 10.8576C15.9366 10.9892 15.9366 11.5106 15.5679 11.6423L11.0191 13.2669C10.9015 13.3089 10.8089 13.4015 10.7669 13.5191L9.14231 18.0679C9.01065 18.4366 8.48923 18.4366 8.35756 18.0679L6.733 13.5191C6.69098 13.4015 6.5984 13.3089 6.48075 13.2669L1.93198 11.6423C1.56328 11.5106 1.56328 10.9892 1.93198 10.8576L6.48075 9.23298C6.5984 9.19098 6.69098 9.0984 6.733 8.98073Z\" fill=\"white\"></path>\n<path id=\"Vector_2\" fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M13.75 0.625C14.0951 0.625 14.375 0.904825 14.375 1.25V2.70833H15.8333C16.1785 2.70833 16.4583 2.98816 16.4583 3.33333C16.4583 3.67851 16.1785 3.95833 15.8333 3.95833H14.375V5.41667C14.375 5.76184 14.0951 6.04167 13.75 6.04167C13.4048 6.04167 13.125 5.76184 13.125 5.41667V3.95833H11.6666C11.3215 3.95833 11.0416 3.67851 11.0416 3.33333C11.0416 2.98816 11.3215 2.70833 11.6666 2.70833H13.125V1.25C13.125 0.904825 13.4048 0.625 13.75 0.625ZM17.7083 5.41667C17.7083 5.07149 17.4285 4.79167 17.0833 4.79167C16.7381 4.79167 16.4583 5.07149 16.4583 5.41667V6.04167H15.8333C15.4881 6.04167 15.2083 6.32149 15.2083 6.66667C15.2083 7.01184 15.4881 7.29167 15.8333 7.29167H16.4583V7.91667C16.4583 8.26184 16.7381 8.54167 17.0833 8.54167C17.4285 8.54167 17.7083 8.26184 17.7083 7.91667V7.29167H18.3333C18.6785 7.29167 18.9583 7.01184 18.9583 6.66667C18.9583 6.32149 18.6785 6.04167 18.3333 6.04167H17.7083V5.41667ZM7.32159 9.191L8.74998 5.19157L10.1783 9.191C10.2834 9.48508 10.5148 9.71658 10.809 9.82158L14.8084 11.25L10.809 12.6783C10.5148 12.7834 10.2834 13.0148 10.1783 13.309L8.74998 17.3084L7.32159 13.309C7.21655 13.0148 6.98508 12.7834 6.69095 12.6783L2.69155 11.25L6.69095 9.82158C6.98508 9.71658 7.21655 9.48508 7.32159 9.191ZM9.7309 4.22179C9.40173 3.30004 8.09817 3.30003 7.76897 4.22179L6.1776 8.67758L1.72177 10.269C0.800022 10.5982 0.800015 11.9017 1.72177 12.2309L6.1776 13.8223L7.76897 18.2782C8.09816 19.1999 9.40173 19.1999 9.7309 18.2782L11.3223 13.8223L15.7781 12.2309C16.6999 11.9017 16.6999 10.5982 15.7781 10.269L11.3223 8.67758L9.7309 4.22179Z\" fill=\"white\"></path>\n</g>\n</svg>", "BtnPositionIndex": 5 } }] };
                 } else if (section === 'showcase') {
                     let o = { "modules": [{ "id": "c762263d-b0ea-40d2-b76e-3f2daafecabe", "component": "CO3", "text": "Component CO3Showcase", "type": "CO3-type", "active": true, "style": "CO3Style", "config": { "TagShowInRightSetting": true, "TagLabelName": "标签", "TagTranslateFlag": true, "TagName": data[0].en, "TagPositionIndex": 1, "TitleShowInRightSetting": true, "TitleLabelName": "标题", "TitleTranslateFlag": true, "TitleName": data[1].en, "TitlePositionIndex": 2, "DescriptionShowInRightSetting": true, "DescriptionLabelName": "描述", "DescriptionTranslateFlag": true, "DescriptionName": data[2].en, "DescriptionPositionIndex": 3, "sectionList": [], "BtnShowInRightSetting": true, "BtnShow": true, "BtnIsLink": true, "BtnLink": "", "BtnLinkRef": ["dofollow"], "BtnTranslateFlag": true, "BtnLabelName": "按钮", "BtnName": data[data.length-1].en, "BtnIconLeftSize": "(20px*20px)", "BtnIconLeftUseUpload": false, "BtnIconLeftImg": "", "BtnIconLeftIcon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<g id=\"create/01\">\n<path id=\"Vector\" opacity=\"0.3\" d=\"M6.733 8.98073L8.35756 4.43198C8.48923 4.06328 9.01065 4.06328 9.14231 4.43198L10.7669 8.98073C10.8089 9.0984 10.9015 9.19098 11.0191 9.23298L15.5679 10.8576C15.9366 10.9892 15.9366 11.5106 15.5679 11.6423L11.0191 13.2669C10.9015 13.3089 10.8089 13.4015 10.7669 13.5191L9.14231 18.0679C9.01065 18.4366 8.48923 18.4366 8.35756 18.0679L6.733 13.5191C6.69098 13.4015 6.5984 13.3089 6.48075 13.2669L1.93198 11.6423C1.56328 11.5106 1.56328 10.9892 1.93198 10.8576L6.48075 9.23298C6.5984 9.19098 6.69098 9.0984 6.733 8.98073Z\" fill=\"white\"></path>\n<path id=\"Vector_2\" fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M13.75 0.625C14.0951 0.625 14.375 0.904825 14.375 1.25V2.70833H15.8333C16.1785 2.70833 16.4583 2.98816 16.4583 3.33333C16.4583 3.67851 16.1785 3.95833 15.8333 3.95833H14.375V5.41667C14.375 5.76184 14.0951 6.04167 13.75 6.04167C13.4048 6.04167 13.125 5.76184 13.125 5.41667V3.95833H11.6666C11.3215 3.95833 11.0416 3.67851 11.0416 3.33333C11.0416 2.98816 11.3215 2.70833 11.6666 2.70833H13.125V1.25C13.125 0.904825 13.4048 0.625 13.75 0.625ZM17.7083 5.41667C17.7083 5.07149 17.4285 4.79167 17.0833 4.79167C16.7381 4.79167 16.4583 5.07149 16.4583 5.41667V6.04167H15.8333C15.4881 6.04167 15.2083 6.32149 15.2083 6.66667C15.2083 7.01184 15.4881 7.29167 15.8333 7.29167H16.4583V7.91667C16.4583 8.26184 16.7381 8.54167 17.0833 8.54167C17.4285 8.54167 17.7083 8.26184 17.7083 7.91667V7.29167H18.3333C18.6785 7.29167 18.9583 7.01184 18.9583 6.66667C18.9583 6.32149 18.6785 6.04167 18.3333 6.04167H17.7083V5.41667ZM7.32159 9.191L8.74998 5.19157L10.1783 9.191C10.2834 9.48508 10.5148 9.71658 10.809 9.82158L14.8084 11.25L10.809 12.6783C10.5148 12.7834 10.2834 13.0148 10.1783 13.309L8.74998 17.3084L7.32159 13.309C7.21655 13.0148 6.98508 12.7834 6.69095 12.6783L2.69155 11.25L6.69095 9.82158C6.98508 9.71658 7.21655 9.48508 7.32159 9.191ZM9.7309 4.22179C9.40173 3.30004 8.09817 3.30003 7.76897 4.22179L6.1776 8.67758L1.72177 10.269C0.800022 10.5982 0.800015 11.9017 1.72177 12.2309L6.1776 13.8223L7.76897 18.2782C8.09816 19.1999 9.40173 19.1999 9.7309 18.2782L11.3223 13.8223L15.7781 12.2309C16.6999 11.9017 16.6999 10.5982 15.7781 10.269L11.3223 8.67758L9.7309 4.22179Z\" fill=\"white\"></path>\n</g>\n</svg>", "BtnPositionIndex": 4 } }] };
-                    const imgUrls = ["https://cdn.coloringbook.ai/images/subjectText_5.png", "https://cdn.coloringbook.ai/images/subjectText_6.png", "https://cdn.coloringbook.ai/images/subjectText_7.png", "https://cdn.coloringbook.ai/images/subjectText_8.png", "https://cdn.coloringbook.ai/images/subjectText_9.png", "https://cdn.coloringbook.ai/images/subjectText_10.png"];
+                    const imgUrls = ["subjectText_5.png", "subjectText_6.png", "subjectText_7.png", "subjectText_8.png", "subjectText_9.png", "subjectText_10.png"];
                     for(let i=3, idx=0; i<data.length-1; i+=2, idx++) {
-                        o.modules[0].config.sectionList.push({ "ItemShowInRightSetting": true, "ItemLabelName": "卡片" + (idx+1), "ItemImgShowInRightSetting": true, "ItemImgLabelName": "图片", "ItemImgSize": "(768px*600px)", "ItemImgAlt": "", "ItemImgUrl": imgUrls[idx % imgUrls.length], "ItemImgClass": "", "ItemImgPositionIndex": 1, "ItemTitleShowInRightSetting": true, "ItemTitleLabelName": "标题", "ItemTitleTranslateFlag": true, "ItemTitleName": data[i].en, "ItemTitlePositionIndex": 2, "ItemDescriptionShowInRightSetting": true, "ItemDescriptionLabelName": "描述", "ItemDescriptionTranslateFlag": true, "ItemDescriptionName": data[i+1]?.en||"", "ItemDescriptionPositionIndex": 3, "ItemPositionIndex": idx + 1 });
+                        o.modules[0].config.sectionList.push({ "ItemShowInRightSetting": true, "ItemLabelName": "卡片" + (idx+1), "ItemImgShowInRightSetting": true, "ItemImgLabelName": "图片", "ItemImgSize": "(768px*600px)", "ItemImgAlt": "", "ItemImgUrl": "https://cdn.coloringbook.ai/images/" + imgUrls[idx % imgUrls.length], "ItemImgClass": "", "ItemImgPositionIndex": 1, "ItemTitleShowInRightSetting": true, "ItemTitleLabelName": "标题", "ItemTitleTranslateFlag": true, "ItemTitleName": data[i].en, "ItemTitlePositionIndex": 2, "ItemDescriptionShowInRightSetting": true, "ItemDescriptionLabelName": "描述", "ItemDescriptionTranslateFlag": true, "ItemDescriptionName": data[i+1]?.en||"", "ItemDescriptionPositionIndex": 3, "ItemPositionIndex": idx + 1 });
                     }
                     return o;
                 } else if (section === 'feature') {
                     let o = { "modules": [{ "id": "d9ab8158-b439-4468-832f-fbb41ada3c19", "component": "CO2", "text": "Component CO2Feature List Section", "type": "CO2-type", "active": true, "style": "CO2Style", "config": { "TagShowInRightSetting": true, "TagLabelName": "标签", "TagTranslateFlag": true, "TagName": data[0].en, "TagPositionIndex": 1, "TitleShowInRightSetting": true, "TitleLabelName": "标题", "TitleTranslateFlag": true, "TitleName": data[1].en, "TitlePositionIndex": 2, "DescriptionShowInRightSetting": true, "DescriptionLabelName": "描述", "DescriptionTranslateFlag": true, "DescriptionName": data[2].en, "DescriptionPositionIndex": 3, "sectionList": [] } }] };
-                    const featureImgs = ["colorize_26", "colorize_27", "colorize_28", "colorize_29"];
+                    const featImgs = ["colorize_26", "colorize_27", "colorize_28", "colorize_29"];
                     for(let i=3, idx=0; i<data.length; i+=3, idx++) {
-                        if(data[i]) o.modules[0].config.sectionList.push({ "ItemShowInRightSetting": true, "ItemLabelName": "列表项" + (idx+1), "ItemImgShowInRightSetting": true, "ItemImgLabelName": "图片", "ItemImgTranslateFlag": false, "ItemImgName": `https://cdn.coloringbook.ai/images/subjectColorize_${featureImgs[idx % featureImgs.length]}.png`, "ItemImgSize": "(1248px*800px)", "ItemImgAlt": "", "ItemImgPositionIndex": 1, "ItemTitleShowInRightSetting": true, "ItemTitleLabelName": "标题", "ItemTitleTranslateFlag": true, "ItemTitleName": data[i].en, "ItemTitlePositionIndex": 2, "ItemDescriptionShowInRightSetting": true, "ItemDescriptionLabelName": "描述", "ItemDescriptionTranslateFlag": true, "ItemDescriptionName": data[i+1]?.en||"", "ItemDescriptionPositionIndex": 3, "ItemBtnShowInRightSetting": true, "ItemBtnLabelName": "按钮", "ItemBtnTranslateFlag": true, "ItemBtnName": data[i+2]?.en||"", "ItemBtnIsLink": true, "ItemBtnLink": "", "ItemBtnLinkRef": ["dofollow"], "ItemBtnIconLeftUseUpload": false, "ItemBtnIconLeftImg": "", "ItemBtnIconLeftIcon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\">\n<g clip-path=\"url(#clip0_3285_172)\">\n<path d=\"M3.75008 18.3332V14.1665M3.75008 5.83317V1.6665M1.66675 3.74984H5.83341M1.66675 16.2498H5.83341M10.8334 2.49984L9.38827 6.25722C9.15326 6.86825 9.03575 7.17376 8.85302 7.43074C8.69107 7.6585 8.49208 7.8575 8.26432 8.01945C8.00734 8.20218 7.70182 8.31968 7.0908 8.55469L3.33341 9.99984L7.0908 11.445C7.70183 11.68 8.00734 11.7975 8.26432 11.9802C8.49208 12.1422 8.69107 12.3412 8.85302 12.5689C9.03575 12.8259 9.15326 13.1314 9.38827 13.7425L10.8334 17.4998L12.2786 13.7425C12.5136 13.1314 12.6311 12.8259 12.8138 12.5689C12.9758 12.3412 13.1748 12.1422 13.4025 11.9802C13.6595 11.7975 13.965 11.68 14.576 11.445L18.3334 9.99984L14.576 8.55469C13.965 8.31968 13.6595 8.20217 13.4025 8.01945C13.1748 7.8575 12.9758 7.6585 12.8138 7.43074C12.6311 7.17376 12.5136 6.86825 12.2786 6.25722L10.8334 2.49984Z\" stroke=\"white\" stroke-width=\"1.67\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</g>\n<defs>\n<clipPath id=\"clip0_3285_172\">\n<rect width=\"20\" height=\"20\" fill=\"white\"/>\n</clipPath>\n</defs>\n</svg>", "ItemBtnPositionIndex": 4, "ItemPositionIndex": idx + 1 });
+                        if(data[i]) o.modules[0].config.sectionList.push({ "ItemShowInRightSetting": true, "ItemLabelName": "列表项" + (idx+1), "ItemImgShowInRightSetting": true, "ItemImgLabelName": "图片", "ItemImgTranslateFlag": false, "ItemImgName": `https://cdn.coloringbook.ai/images/subjectColorize_${featImgs[idx % featImgs.length]}.png`, "ItemImgSize": "(1248px*800px)", "ItemImgAlt": "", "ItemImgPositionIndex": 1, "ItemTitleShowInRightSetting": true, "ItemTitleLabelName": "标题", "ItemTitleTranslateFlag": true, "ItemTitleName": data[i].en, "ItemTitlePositionIndex": 2, "ItemDescriptionShowInRightSetting": true, "ItemDescriptionLabelName": "描述", "ItemDescriptionTranslateFlag": true, "ItemDescriptionName": data[i+1]?.en||"", "ItemDescriptionPositionIndex": 3, "ItemBtnShowInRightSetting": true, "ItemBtnLabelName": "按钮", "ItemBtnTranslateFlag": true, "ItemBtnName": data[i+2]?.en||"", "ItemBtnIsLink": true, "ItemBtnLink": "", "ItemBtnLinkRef": ["dofollow"], "ItemBtnIconLeftUseUpload": false, "ItemBtnIconLeftImg": "", "ItemBtnIconLeftIcon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\">\n<g clip-path=\"url(#clip0_3285_172)\">\n<path d=\"M3.75008 18.3332V14.1665M3.75008 5.83317V1.6665M1.66675 3.74984H5.83341M1.66675 16.2498H5.83341M10.8334 2.49984L9.38827 6.25722C9.15326 6.86825 9.03575 7.17376 8.85302 7.43074C8.69107 7.6585 8.49208 7.8575 8.26432 8.01945C8.00734 8.20218 7.70182 8.31968 7.0908 8.55469L3.33341 9.99984L7.0908 11.445C7.70183 11.68 8.00734 11.7975 8.26432 11.9802C8.49208 12.1422 8.69107 12.3412 8.85302 12.5689C9.03575 12.8259 9.15326 13.1314 9.38827 13.7425L10.8334 17.4998L12.2786 13.7425C12.5136 13.1314 12.6311 12.8259 12.8138 12.5689C12.9758 12.3412 13.1748 12.1422 13.4025 11.9802C13.6595 11.7975 13.965 11.68 14.576 11.445L18.3334 9.99984L14.576 8.55469C13.965 8.31968 13.6595 8.20217 13.4025 8.01945C13.1748 7.8575 12.9758 7.6585 12.8138 7.43074C12.6311 7.17376 12.5136 6.86825 12.2786 6.25722L10.8334 2.49984Z\" stroke=\"white\" stroke-width=\"1.67\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</g>\n<defs>\n<clipPath id=\"clip0_3285_172\">\n<rect width=\"20\" height=\"20\" fill=\"white\"/>\n</clipPath>\n</defs>\n</svg>", "ItemBtnPositionIndex": 4, "ItemPositionIndex": idx + 1 });
                     }
                     return o;
                 } else if (section === 'how_to_use') {
                     let o = { "modules": [{ "id": "dea7a465-7f0d-4970-a3d0-a8c4322c4704", "component": "CO4", "text": "Component CO4How to use", "type": "CO4-type", "active": true, "style": "CO4Style", "config": { "TagShowInRightSetting": true, "TagLabelName": "标签", "TagTranslateFlag": true, "TagName": data[0].en, "TagPositionIndex": 1, "TitleShowInRightSetting": true, "TitleLabelName": "标题", "TitleTranslateFlag": true, "TitleName": data[1].en, "TitlePositionIndex": 2, "DescriptionShowInRightSetting": true, "DescriptionLabelName": "描述", "DescriptionTranslateFlag": true, "DescriptionName": data[2].en, "DescriptionPositionIndex": 3, "sectionList": [], "BtnShowInRightSetting": true, "BtnShow": true, "BtnIsLink": true, "BtnLink": "", "BtnLinkRef": ["dofollow"], "BtnTranslateFlag": true, "BtnLabelName": "按钮", "BtnName": data[data.length-1].en, "BtnIconLeftSize": "(20px*20px)", "BtnIconLeftUseUpload": false, "BtnIconLeftImg": "", "BtnIconLeftIcon": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<g id=\"create/01\">\n<path id=\"Vector\" opacity=\"0.3\" d=\"M6.733 8.98073L8.35756 4.43198C8.48923 4.06328 9.01065 4.06328 9.14231 4.43198L10.7669 8.98073C10.8089 9.0984 10.9015 9.19098 11.0191 9.23298L15.5679 10.8576C15.9366 10.9892 15.9366 11.5106 15.5679 11.6423L11.0191 13.2669C10.9015 13.3089 10.8089 13.4015 10.7669 13.5191L9.14231 18.0679C9.01065 18.4366 8.48923 18.4366 8.35756 18.0679L6.733 13.5191C6.69098 13.4015 6.5984 13.3089 6.48075 13.2669L1.93198 11.6423C1.56328 11.5106 1.56328 10.9892 1.93198 10.8576L6.48075 9.23298C6.5984 9.19098 6.69098 9.0984 6.733 8.98073Z\" fill=\"white\"></path>\n<path id=\"Vector_2\" fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M13.75 0.625C14.0951 0.625 14.375 0.904825 14.375 1.25V2.70833H15.8333C16.1785 2.70833 16.4583 2.98816 16.4583 3.33333C16.4583 3.67851 16.1785 3.95833 15.8333 3.95833H14.375V5.41667C14.375 5.76184 14.0951 6.04167 13.75 6.04167C13.4048 6.04167 13.125 5.76184 13.125 5.41667V3.95833H11.6666C11.3215 3.95833 11.0416 3.67851 11.0416 3.33333C11.0416 2.98816 11.3215 2.70833 11.6666 2.70833H13.125V1.25C13.125 0.904825 13.4048 0.625 13.75 0.625ZM17.7083 5.41667C17.7083 5.07149 17.4285 4.79167 17.0833 4.79167C16.7381 4.79167 16.4583 5.07149 16.4583 5.41667V6.04167H15.8333C15.4881 6.04167 15.2083 6.32149 15.2083 6.66667C15.2083 7.01184 15.4881 7.29167 15.8333 7.29167H16.4583V7.91667C16.4583 8.26184 16.7381 8.54167 17.0833 8.54167C17.4285 8.54167 17.7083 8.26184 17.7083 7.91667V7.29167H18.3333C18.6785 7.29167 18.9583 7.01184 18.9583 6.66667C18.9583 6.32149 18.6785 6.04167 18.3333 6.04167H17.7083V5.41667ZM7.32159 9.191L8.74998 5.19157L10.1783 9.191C10.2834 9.48508 10.5148 9.71658 10.809 9.82158L14.8084 11.25L10.809 12.6783C10.5148 12.7834 10.2834 13.0148 10.1783 13.309L8.74998 17.3084L7.32159 13.309C7.21655 13.0148 6.98508 12.7834 6.69095 12.6783L2.69155 11.25L6.69095 9.82158C6.98508 9.71658 7.21655 9.48508 7.32159 9.191ZM9.7309 4.22179C9.40173 3.30004 8.09817 3.30003 7.76897 4.22179L6.1776 8.67758L1.72177 10.269C0.800022 10.5982 0.800015 11.9017 1.72177 12.2309L6.1776 13.8223L7.76897 18.2782C8.09816 19.1999 9.40173 19.1999 9.7309 18.2782L11.3223 13.8223L15.7781 12.2309C16.6999 11.9017 16.6999 10.5982 15.7781 10.269L11.3223 8.67758L9.7309 4.22179Z\" fill=\"white\"></path>\n</g>\n</svg>", "BtnPositionIndex": 4 } }] };
                     for(let i=3, idx=0; i<data.length-1; i+=2, idx++) {
-                        o.modules[0].config.sectionList.push({ "ItemShowInRightSetting": true, "ItemLabelName": "卡片" + (idx+1), "ItemStepShowInRightSetting": true, "ItemStepLabelName": "步骤", "ItemStepTranslateFlag": true, "ItemStepName": "Step " + (idx+1), "ItemStepPositionIndex": 1, "ItemTitleShowInRightSetting": true, "ItemTitleLabelName": "标题", "ItemTitleTranslateFlag": true, "ItemTitleName": data[i].en, "ItemTitlePositionIndex": 2, "ItemDescriptionShowInRightSetting": true, "ItemDescriptionLabelName": "描述", "ItemDescriptionTranslateFlag": true, "ItemDescriptionName": data[i+1]?.en||"", "ItemDescriptionPositionIndex": 3, "ItemPositionIndex": idx + 1 });
+                        o.modules[0].config.sectionList.push({ "ItemShowInRightSetting": true, "ItemLabelName": "卡片" + (idx+1), "ItemStepShowInRightSetting": true, "ItemStepLabelName": "步骤", "ItemStepTranslateFlag": true, "ItemStepName": "第" + (idx+1) + "步", "ItemStepPositionIndex": 1, "ItemTitleShowInRightSetting": true, "ItemTitleLabelName": "标题", "ItemTitleTranslateFlag": true, "ItemTitleName": data[i].en, "ItemTitlePositionIndex": 2, "ItemDescriptionShowInRightSetting": true, "ItemDescriptionLabelName": "描述", "ItemDescriptionTranslateFlag": true, "ItemDescriptionName": data[i+1]?.en||"", "ItemDescriptionPositionIndex": 3, "ItemPositionIndex": idx + 1 });
                     }
-                    return o;
-                } else if (section === 'benefit') {
-                    let o = { "modules": [{ "config": { "TagName": data[0].en, "TitleName": data[1].en, "DescriptionName": data[2].en, "sectionList": [], "BtnName": data[data.length-1].en } }] };
-                    for(let i=3; i<data.length-1; i+=2) o.modules[0].config.sectionList.push({ "ItemTitleName": data[i].en, "ItemDescriptionName": data[i+1]?.en||"" });
-                    return o;
-                } else if (section === 'user_review') {
-                    let o = { "modules": [{ "config": { "TagName": data[0].en, "sectionList": [] } }] };
-                    for(let i=1; i<data.length; i++) o.modules[0].config.sectionList.push({ "ItemContent": data[i].en });
                     return o;
                 } else if (section === 'faq') {
                     let o = { "modules": [{ "id": "58904bf8-6d1e-4002-b0a5-2bc3b4e0cfb1", "component": "CO5", "text": "Component CO5FAQ", "type": "CO5-type", "active": true, "style": "CO5Style", "config": { "TitleShowInRightSetting": true, "TitleLabelName": "标题", "TitleTranslateFlag": true, "TitleName": "FAQ", "TitlePositionIndex": 1, "sectionList": [] } }] };
-                    for(let i=0; i<data.length; i+=2) o.modules[0].config.sectionList.push({ "ItemShowInRightSetting": true, "ItemLabelName": "问题" + (Math.floor(i/2)+1), "ItemQuestionShowInRightSetting": true, "ItemQuestionLabelName": "问题", "ItemQuestionTranslateFlag": true, "ItemQuestionName": data[i].en, "ItemQuestionPositionIndex": 1, "ItemAnswerShowInRightSetting": true, "ItemAnswerLabelName": "答案", "ItemAnswerTranslateFlag": true, "ItemAnswerName": data[i+1]?.en||"", "ItemAnswerPositionIndex": 2, "ItemPositionIndex": Math.floor(i/2)+1 });
+                    for(let i=0, idx=0; i<data.length; i+=2, idx++) {
+                        o.modules[0].config.sectionList.push({ "ItemShowInRightSetting": true, "ItemLabelName": "问题" + (idx+1), "ItemQuestionShowInRightSetting": true, "ItemQuestionLabelName": "问题", "ItemQuestionTranslateFlag": true, "ItemQuestionName": data[i].en, "ItemQuestionPositionIndex": 1, "ItemAnswerShowInRightSetting": true, "ItemAnswerLabelName": "答案", "ItemAnswerTranslateFlag": true, "ItemAnswerName": data[i+1]?.en||"", "ItemAnswerPositionIndex": 2, "ItemPositionIndex": idx + 1 });
+                    }
                     return o;
                 } else if (section === 'cta') {
                     return { "modules": [{ "id": "1f0b9438-8810-4e0f-9533-f9c302772c62", "component": "CO6", "text": "Component CO6CTA Section", "type": "CO6-type", "active": true, "style": "CO6Style", "config": { "TitleShowInRightSetting": true, "TitleLabelName": "标题", "TitleTranslateFlag": true, "TitleName": data[0].en, "TitlePositionIndex": 1, "DescriptionShowInRightSetting": true, "DescriptionLabelName": "描述", "DescriptionTranslateFlag": true, "DescriptionName": data[1].en, "DescriptionPositionIndex": 2, "BtnShowInRightSetting": true, "BtnShow": true, "BtnIsLink": true, "BtnLink": "", "BtnLinkRef": ["dofollow"], "BtnTranslateFlag": true, "BtnLabelName": "按钮", "BtnName": data[2].en, "BtnIconLeftSize": "(20px*20px)", "BtnIconLeftUseUpload": false, "BtnIconLeftImg": "", "BtnIconLeftIcon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\">\n<g clip-path=\"url(#clip0_3285_172)\">\n<path d=\"M3.75008 18.3332V14.1665M3.75008 5.83317V1.6665M1.66675 3.74984H5.83341M1.66675 16.2498H5.83341M10.8334 2.49984L9.38827 6.25722C9.15326 6.86825 9.03575 7.17376 8.85302 7.43074C8.69107 7.6585 8.49208 7.8575 8.26432 8.01945C8.00734 8.20218 7.70182 8.31968 7.0908 8.55469L3.33341 9.99984L7.0908 11.445C7.70183 11.68 8.00734 11.7975 8.26432 11.9802C8.49208 12.1422 8.69107 12.3412 8.85302 12.5689C9.03575 12.8259 9.15326 13.1314 9.38827 13.7425L10.8334 17.4998L12.2786 13.7425C12.5136 13.1314 12.6311 12.8259 12.8138 12.5689C12.9758 12.3412 13.1748 12.1422 13.4025 11.9802C13.6595 11.7975 13.965 11.68 14.576 11.445L18.3334 9.99984L14.576 8.55469C13.965 8.31968 13.6595 8.20217 13.4025 8.01945C13.1748 7.8575 12.9758 7.6585 12.8138 7.43074C12.6311 7.17376 12.5136 6.86825 12.2786 6.25722L10.8334 2.49984Z\" stroke=\"white\" stroke-width=\"1.67\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</g>\n<defs>\n<clipPath id=\"clip0_3285_172\">\n<rect width=\"20\" height=\"20\" fill=\"white\"/>\n</clipPath>\n</defs>\n</svg>", "BtnPositionIndex": 3, "TipShowInRightSetting": true, "TipLabelName": "提示", "TipTranslateFlag": true, "TipName": data[3].en, "TipPositionIndex": 4 } }] };
@@ -424,7 +465,7 @@
         function renderSectionResult(section) {
             const items = state.generatedContent[section]; if (!items) return;
             const container = document.getElementById('results-content'); let sectionEl = document.getElementById(`res-section-${section}`);
-            const html = `<div class="bg-slate-50 px-8 py-3 border-b flex items-center justify-between"><h3 class="font-black text-[10px] uppercase tracking-[0.3em] text-blue-600">${SECTION_NAMES[section]}</h3><span class="text-[10px] font-black text-slate-300 uppercase">ENG-ONLY EMBEDDING</span></div><div class="p-8 divide-y divide-slate-100 space-y-6">${items.map((item, idx) => `
+            const html = `<div class="bg-slate-50 px-8 py-3 border-b flex items-center justify-between"><h3 class="font-black text-[10px] uppercase tracking-[0.3em] text-blue-600">${SECTION_NAMES[section]}</h3><span class="text-[10px] font-black text-slate-300 uppercase">Synced Preview</span></div><div class="p-8 divide-y divide-slate-100 space-y-6">${items.map((item, idx) => `
                 <div class="pt-6 first:pt-0 item-row group relative" id="row-${section}-${idx}">
                     <div class="flex items-start gap-5"><div class="flex-1 min-w-0"><div class="flex justify-between items-start gap-6"><div class="prose text-[15px] font-bold leading-relaxed text-slate-800 w-full">${highlightKeywords(item.en)}</div><button onclick="showRewriteModal('${section}', ${idx})" class="rewrite-btn opacity-0 group-hover:opacity-100 p-2 bg-blue-50 text-blue-600 rounded-xl hover:bg-blue-600 hover:text-white transition-all"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg></button></div><div class="text-[13px] text-slate-400 mt-2 font-medium italic">${item.zh}</div>
                     <div id="progress-wrap-${section}-${idx}" class="hidden mt-4"><div class="progress-container"><div class="progress-bar-fill" id="progress-bar-${section}-${idx}"></div></div><p class="text-[9px] font-black text-blue-500 mt-1 uppercase tracking-widest">Rewriting...</p></div></div></div></div>`).join('')}</div>`;
@@ -451,12 +492,12 @@
         function toggleSection(s) { const c = state.sectionConfigs.find(x => x.section === s); c.enabled = !c.enabled; saveState(); renderSectionList(); }
         function updateSectionCount(s, v) { const c = state.sectionConfigs.find(x => x.section === s); c.count = parseInt(v); saveState(); }
         function updateKeywordConfig() { state.keywordConfig = { required: { keywords: document.getElementById('required-keywords').value.split('\n').map(x => x.trim()).filter(Boolean), density: parseInt(document.getElementById('required-density').value) || 50 }, optional: { keywords: document.getElementById('optional-keywords').value.split('\n').map(x => x.trim()).filter(Boolean), density: parseInt(document.getElementById('optional-density').value) || 30 } }; saveState(); }
-        function downloadAllMergedJSON() { const merged = { "modules": [] }; state.sectionConfigs.forEach(cfg => { const d = getMappedJSON(cfg.section); if(d && d.modules) merged.modules.push(...d.modules); }); const blob = new Blob([JSON.stringify(merged, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = "full_website_config.json"; a.click(); showToast("FULL JSON DOWNLOADED"); }
+        function downloadAllMergedJSON() { const merged = { "modules": [] }; state.sectionConfigs.forEach(cfg => { const d = getMappedJSON(cfg.section); if(d && d.modules) merged.modules.push(...d.modules); }); const blob = new Blob([JSON.stringify(merged, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = "ordered_website_config.json"; a.click(); showToast("MERGED JSON READY"); }
         function renderJsonSectionButtons() { const container = document.getElementById('json-section-buttons'); const keys = state.sectionConfigs.map(c => c.section).filter(k => state.generatedContent[k]); container.innerHTML = keys.length ? keys.map(k => `<button onclick="selectJsonSection('${k}')" class="px-5 py-2 border rounded-xl text-[10px] font-black transition-all ${state.selectedJsonSection === k ? 'bg-blue-600 text-white border-blue-600 shadow-md' : 'bg-white hover:bg-slate-50 border-slate-200 uppercase'}">${SECTION_NAMES[k]}</button>`).join('') : '<p class="text-slate-400 font-bold text-xs uppercase italic tracking-widest">Waiting for data...</p>'; }
         function selectJsonSection(s) { state.selectedJsonSection = s; renderJsonSectionButtons(); generateJSON(); }
-        function generateJSON() { const res = getMappedJSON(state.selectedJsonSection); if (!res) return; document.getElementById('json-output-container').classList.remove('hidden'); document.getElementById('current-json-title').textContent = `${SECTION_NAMES[state.selectedJsonSection]} RAW SOURCE`; document.getElementById('json-output').value = JSON.stringify(res, null, 2); }
+        function generateJSON() { const res = getMappedJSON(state.selectedJsonSection); if (!res) return; document.getElementById('json-output-container').classList.remove('hidden'); document.getElementById('current-json-title').textContent = `${SECTION_NAMES[state.selectedJsonSection]} EXPORT SOURCE`; document.getElementById('json-output').value = JSON.stringify(res, null, 2); }
         function copyJSON() { const el = document.getElementById('json-output'); el.select(); document.execCommand('copy'); showToast("COPIED!"); }
-        function downloadJSON() { const res = getMappedJSON(state.selectedJsonSection); const blob = new Blob([JSON.stringify(res, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `en_${state.selectedJsonSection}.json`; a.click(); }
+        function downloadJSON() { const res = getMappedJSON(state.selectedJsonSection); const blob = new Blob([JSON.stringify(res, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ordered_${state.selectedJsonSection}.json`; a.click(); }
         function clearResults() { if (confirm("Clear all?")) { state.generatedContent = {}; saveState(); location.reload(); } }
         function goToPage(p) {
             state.currentPage = p; const p1 = document.getElementById('page1'), p2 = document.getElementById('page2'); const i1 = document.getElementById('page1-indicator'), i2 = document.getElementById('page2-indicator');
